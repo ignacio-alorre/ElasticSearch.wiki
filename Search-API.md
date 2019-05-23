@@ -18,6 +18,17 @@ GET /twitter/tweet,user/_search?q=user:kimchy
 
 We can also search all tweets with a certain tag across several indices (for example, when each user has his own index):
 
+```json
+GET /kimchy,elasticsearch/tweet/_search?q=tag:wow
+```
+
+Or we can search all tweets across all available indices using _all placeholder:
+
+```json
+GET /_all/tweet/_search?q=tag:wow
+```
+
+
 
 ### Request Body Search
 
