@@ -22,12 +22,17 @@ We can also search all tweets with a certain tag across several indices (for exa
 GET /kimchy,elasticsearch/tweet/_search?q=tag:wow
 ```
 
-Or we can search all tweets across all available indices using _all placeholder:
+We can search all tweets across all available indices using **_all** placeholder:
 
 ```json
 GET /_all/tweet/_search?q=tag:wow
 ```
 
+We can search across all indices and all types like:
+
+```json
+GET /_search?q=tag:wow
+```
 
 
 ### Request Body Search
