@@ -1,8 +1,25 @@
 The search API allows you to execute a search query and get back search hits that match the query. The query can either be provided using a simple query string as a parameter, or using a request body.
 
-### Request Body Search
+### Multi-Index, Multi-Type
 
-The search request can be executed with a search DSL, which includes the Query DSL, within its body. Here is an example:
+All search APIs can be applied across multiple types within an index, and across multiple indices with support for the multi-index syntax. 
+
+For example, we can **search** on all documents across **all types within the twitter index**:
+
+```json
+GET /twitter/_search?q=user:kimchy
+```
+
+We can also **search within specific types**, for example tweet and user:
+
+```json
+GET /twitter/tweet,user/_search?q=user:kimchy
+```
+
+We can also search all tweets with a certain tag across several indices (for example, when each user has his own index):
+
+
+### Request Body Search
 
 ```json
 GET /twitter/tweet/_search
@@ -11,6 +28,12 @@ GET /twitter/tweet/_search
         "term" : { "user" : "kimchy" }
     }
 }
+```
+
+### URI Search
+
+```json
+GET twitter/tweet/_search?q=user:kimchy
 ```
 
 And here is a sample response:
@@ -47,14 +70,4 @@ And here is a sample response:
 ```
 
 
-
-
-
-
-
-
-
-
-
 Source: https://www.elastic.co/guide/en/elasticsearch/reference/6.0/search-search.html#search-multi-index-type 
-
