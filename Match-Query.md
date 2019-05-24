@@ -1,4 +1,3 @@
-### Match Query
 
 match queries accept *text/numerics/dates**, analyses them, and constructs a query. For example:
 
