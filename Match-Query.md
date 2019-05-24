@@ -90,7 +90,7 @@ GET /_search
 
 Examples:
 
-** *1 Query to display/retrieve all documents with ```name``` contains <X>. In this case <X> =  gibson** 
+** * 1 Query to display/retrieve all documents with ```name``` contains <X>. In this case <X> =  gibson** 
 
 ```scala
 Desktop curl -XGET 'localhost:9200/customers/_search?pretty -d
