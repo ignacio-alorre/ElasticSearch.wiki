@@ -1,6 +1,6 @@
 The ```match_phrase``` query analyzes the text and creates a ```phrase``` query out of the analyzed text. For example:
 
-```JSONaPython
+```JSONasPython
 GET /_search
 {
     "query": {
