@@ -165,7 +165,7 @@ Note: ```match``` keyword suggest *request query* to retrieve all docs with name
 
 Generally, Elasticsearch gives more preference (a higher score) to First name. However in this case the first name of the second record is in capitals, when family name of the second document is lower case. For this reason *Sue gibson* is more relevant than *Gibson valasquez*)
 
-* **2- Match with OR operator**
+* **2.1- Match with OR operator**
 
 Retrieve all documents where name contains either "Tyler"  ```or``` "Macdonald":
 
@@ -253,14 +253,15 @@ Result:
 ```
 Note: By default match keyword uses OR operator
 
-* **3- match with or operator and _source:false**
+* **2.2- match with or operator and _source:false**
 
 Below query retrieves all document where name contains both "arnold"and "knowles". **_source: false** is added in request to shorten response, so it will just display ```doc``` with ```id```. This is useful when we interested just in the number of documents retrieved.
 
 Query:
 
 ```scala
-Desktop curl -XGET 'localhost:9200/customers/_search?pretty' -d'{
+Desktop curl -XGET 'localhost:9200/customers/_search?pretty -d
+{
     "query": {
         "match" : {
               "name" : {
@@ -304,7 +305,7 @@ Response
 Retrieve all documents which matches a given phrase (whole text). Below query retrieves all documents where *south carolina* is found as whole. The response indicate total 17 matches, but only 1 is displayed due to the parameter **size: 1**:
 
 ```scala
-Desktop curl -XGET 'localhost:9200/customers/_search?pretty' -d'
+Desktop curl -XGET 'localhost:9200/customers/_search?pretty -d
 {
     "query": {
         "match_phrase" : {
@@ -353,6 +354,132 @@ Result
 }
 ```
 
+* **4.1 - match_phrase_prefix**
+
+Retrieve all documents where state starts with "mi", for example: Michigan, Minnesota, Mississippi, Missouri...
+Note this request made 86 hits, but since we set *"size": 3* we will retrieve just 3 documents. Besides we set *"_source" : "st*", so we will only retrieve those fields which start with "st", in this case "street" and "state":
+
+```scala
+Desktop curl -XGET localhost:9200/customers/_search?pretty -d
+{
+    "query": {
+        "match_phrase_prefix" : {
+            "state" : "mi"
+        }
+    },
+    "size": 3,
+    "_source" :"st*"
+}
+```
+
+Response
+
+```scala
+' -H 'Content-Type: application/json'
+{
+  "took" : 4,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 5,
+    "successful" : 5,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : 86,
+    "max_score" : 4.7598696,
+    "hits" : [
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "nn_g6mABB3_D7Pc85hNx",
+        "_score" : 4.7598696,
+        "_source" : {
+          "street" : "457 Thomas Street",
+          "state" : "Michigan, 2490"
+        }
+      },
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "NH_g6mABB3_D7Pc85hVy",
+        "_score" : 4.7598696,
+        "_source" : {
+          "street" : "106 Tompkins Place",
+          "state" : "Michigan, 3205"
+        }
+      },
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "P3_g6mABB3_D7Pc85hNx",
+        "_score" : 4.6157947,
+        "_source" : {
+          "street" : "921 Judge Street",
+          "state" : "Minnesota, 6838"
+        }
+      }
+    ]
+  }
+}
+```
+* **4.2 - match_phrase_prefix followed by a white space**
+
+Below query retrieves all doc with street name start with "Sunnyside" and it displays two documents with street name "Sunnyside Avenue" and "Sunnyside Court".
+
+```scala
+Desktop curl -XGET 'localhost:9200/customers/_search?pretty' -d'
+{
+    "query": {
+        "match_phrase_prefix" : {
+            "street" : "Sunnyside "
+        }
+    },
+    "_source" :"st*"
+}
+```
+
+Response:
+
+```scala
+-H Content-Type: application/json
+{
+  "took" : 1,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 5,
+    "successful" : 5,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : 2,
+    "max_score" : 4.9511213,
+    "hits" : [
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "G3_g6mABB3_D7Pc85hJw",
+        "_score" : 4.9511213,
+        "_source" : {
+          "street" : "733 Sunnyside Avenue",
+          "state" : "Oklahoma, 9311"
+        }
+      },
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "CH_g6mABB3_D7Pc85hNx",
+        "_score" : 4.800417,
+        "_source" : {
+          "street" : "864 Sunnyside Court",
+          "state" : "New York, 1549"
+        }
+      }
+    ]
+  }
+}
+```
 
 Sources: 
 * https://www.elastic.co/guide/en/elasticsearch/reference/6.0/query-dsl-match-query.html#query-dsl-match-query-fuzziness
