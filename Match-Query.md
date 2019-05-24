@@ -88,4 +88,70 @@ GET /_search
 }
 ```
 
-Source: https://www.elastic.co/guide/en/elasticsearch/reference/6.0/query-dsl-match-query.html#query-dsl-match-query-fuzziness
+Examples:
+
+**Query to display/retrieve all documents with ```name``` contains <X>. In this case <X> =  gibson** 
+
+```scala
+Desktop curl -XGET 'localhost:9200/customers/_search?pretty' -d'
+{
+    "query": {
+        "match" : {
+            "name" : "gibson"
+        }
+    }
+}
+' -H 'Content-Type: application/json'
+{
+  "took" : 21,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 5,
+    "successful" : 5,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : 2,
+    "max_score" : 4.9511213,
+    "hits" : [
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "xn_g6mABB3_D7Pc85hFv",
+        "_score" : 4.9511213,
+        "_source" : {
+          "name" : "Sue Gibson",
+          "age" : 60,
+          "gender" : "female",
+          "email" : "suegibson@comvex.com",
+          "phone" : "+1 (919) 450-2888",
+          "street" : "166 Newel Street",
+          "city" : "Jacksonwald",
+          "state" : "Northern Mariana Islands, 9865"
+        }
+      },
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "2X_g6mABB3_D7Pc85hNx",
+        "_score" : 4.804021,
+        "_source" : {
+          "name" : "Gibson Velasquez",
+          "age" : 57,
+          "gender" : "male",
+          "email" : "gibsonvelasquez@comvex.com",
+          "phone" : "+1 (906) 436-3683",
+          "street" : "362 Beverly Road",
+          "city" : "Dalton",
+          "state" : "Texas, 8682"
+        }
+      }
+    ]
+  }
+}
+```
+
+Sources: 
+* https://www.elastic.co/guide/en/elasticsearch/reference/6.0/query-dsl-match-query.html#query-dsl-match-query-fuzziness
+* http://www.devinline.com/2018/01/full-text-query-in-elasticsearch-using-match.html
