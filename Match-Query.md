@@ -157,6 +157,11 @@ Result:
 }
 ```
 
+Note: ```match``` keyword suggest *request query* to retrieve all docs with name as "gibson" (with g in lower case). Elasticsearch brings two documents:  
+* First document (with highest score) has second name as "gibson" 
+* Second document has first name "Gibson". 
+Generally, Elasticsearch gives more preference (a higher score) to First name. However in this case the first name of the second record is in capitals, when family name of the second document is lower case. For this reason *Sue gibson* is more relevant than *Gibson valasquez*)
+
 Sources: 
 * https://www.elastic.co/guide/en/elasticsearch/reference/6.0/query-dsl-match-query.html#query-dsl-match-query-fuzziness
 * http://www.devinline.com/2018/01/full-text-query-in-elasticsearch-using-match.html
