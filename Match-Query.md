@@ -90,7 +90,9 @@ GET /_search
 
 Examples:
 
-* **1- Query to display/retrieve all documents with ```name``` contains gibson** 
+* **1- match**
+
+Query to display/retrieve all documents with ```name``` contains gibson: 
 
 ```scala
 Desktop curl -XGET 'localhost:9200/customers/_search?pretty -d
@@ -162,6 +164,98 @@ Note: ```match``` keyword suggest *request query* to retrieve all docs with name
 * Second document has first name "Gibson".<br>
 
 Generally, Elasticsearch gives more preference (a higher score) to First name. However in this case the first name of the second record is in capitals, when family name of the second document is lower case. For this reason *Sue gibson* is more relevant than *Gibson valasquez*)
+
+* **2- Match with OR operator**
+
+Retrieve all documents where name contains either "Tyler"  ```or``` "Macdonald":
+
+```scala
+Desktop curl -XGET 'localhost:9200/customers/_search?pretty' -d'{
+    "query": {
+        "match" : {
+              "name" : {
+                  "query" : "tyler macdonald",
+                  "operator" : "or"
+               }
+        }
+    }
+}
+```
+
+Result:
+
+```scala
+ -H Content-Type: application/json
+{
+  "took" : 11,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 5,
+    "successful" : 5,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : 4,
+    "max_score" : 4.9416423,
+    "hits" : [
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "IX_g6mABB3_D7Pc85hRy",
+        "_score" : 4.9416423,
+        "_source" : {
+          "name" : "Macdonald Perkins",
+          "age" : 49,
+          "gender" : "male",
+          "email" : "macdonaldperkins@comvex.com",
+          "phone" : "+1 (863) 559-2182",
+          "street" : "687 Bayview Avenue",
+          "city" : "Ola",
+          "state" : "South Carolina, 2216"
+        }
+      },
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "pH_g6mABB3_D7Pc85hRy",
+        "_score" : 4.9416423,
+        "_source" : {
+          "name" : "Tyler Flores",
+          "age" : 25,
+          "gender" : "male",
+          "email" : "tylerflores@comvex.com",
+          "phone" : "+1 (977) 433-3222",
+          "street" : "974 Sedgwick Place",
+          "city" : "Vallonia",
+          "state" : "Kansas, 1804"
+        }
+      },
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "eH_g6mABB3_D7Pc85hNx",
+        "_score" : 4.804021,
+        "_source" : {
+          "name" : "Kimberly Tyler",
+          "age" : 50,
+          "gender" : "female",
+          "email" : "kimberlytyler@comvex.com",
+          "phone" : "+1 (867) 568-3457",
+          "street" : "679 Rugby Road",
+          "city" : "Walton",
+          "state" : "Alabama, 3785"
+        }
+      }
+    ]
+  }
+}
+```
+
+
+
+
+
 
 Sources: 
 * https://www.elastic.co/guide/en/elasticsearch/reference/6.0/query-dsl-match-query.html#query-dsl-match-query-fuzziness
