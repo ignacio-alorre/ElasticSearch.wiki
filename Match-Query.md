@@ -159,7 +159,8 @@ Result:
 
 Note: ```match``` keyword suggest *request query* to retrieve all docs with name as "gibson" (with g in lower case). Elasticsearch brings two documents:  
 * First document (with highest score) has second name as "gibson" 
-* Second document has first name "Gibson". 
+* Second document has first name "Gibson".<br>
+
 Generally, Elasticsearch gives more preference (a higher score) to First name. However in this case the first name of the second record is in capitals, when family name of the second document is lower case. For this reason *Sue gibson* is more relevant than *Gibson valasquez*)
 
 Sources: 
