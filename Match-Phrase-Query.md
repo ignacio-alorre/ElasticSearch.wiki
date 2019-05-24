@@ -1,4 +1,4 @@
-The match_phrase query analyzes the text and creates a phrase query out of the analysed text. For example:
+The ```match_phrase``` query analyzes the text and creates a ```phrase``` query out of the analyzed text. For example:
 
 ```json
 GET /_search
