@@ -196,7 +196,7 @@ Result:
     "failed" : 0
   },
   "hits" : {
-    "total" : 4,
+    "total" : 3,
     "max_score" : 4.9416423,
     "hits" : [
       {
