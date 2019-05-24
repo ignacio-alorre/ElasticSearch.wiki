@@ -1,6 +1,6 @@
 The ```match_phrase``` query analyzes the text and creates a ```phrase``` query out of the analyzed text. For example:
 
-```elixir
+```js
 GET /_search
 {
     "query": {
