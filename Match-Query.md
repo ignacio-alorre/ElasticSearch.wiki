@@ -126,7 +126,7 @@ Result:
         "_id" : "xn_g6mABB3_D7Pc85hFv",
         "_score" : 4.9511213,
         "_source" : {
-          "name" : "Sue 'Gibson'",
+          "name" : "Sue Gibson",
           "age" : 60,
           "gender" : "female",
           "email" : "suegibson@comvex.com",
