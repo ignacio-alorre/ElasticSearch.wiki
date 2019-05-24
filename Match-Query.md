@@ -170,7 +170,7 @@ Generally, Elasticsearch gives more preference (a higher score) to First name. H
 Retrieve all documents where name contains either "Tyler"  ```or``` "Macdonald":
 
 ```scala
-Desktop curl -XGET 'localhost:9200/customers/_search?pretty' -d'{
+Desktop curl -XGET 'localhost:9200/customers/_search?pretty -d{
     "query": {
         "match" : {
               "name" : {
