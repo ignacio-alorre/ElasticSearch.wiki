@@ -88,7 +88,7 @@ GET /_search
 }
 ```
 
-Examples:
+###Examples
 
 * **1- match**
 
@@ -375,7 +375,7 @@ Desktop curl -XGET localhost:9200/customers/_search?pretty -d
 Response
 
 ```scala
-' -H 'Content-Type: application/json'
+-H Content-Type: application/json
 {
   "took" : 4,
   "timed_out" : false,
@@ -428,7 +428,7 @@ Response
 Below query retrieves all doc with street name start with "Sunnyside" and it displays two documents with street name "Sunnyside Avenue" and "Sunnyside Court".
 
 ```scala
-Desktop curl -XGET 'localhost:9200/customers/_search?pretty' -d'
+Desktop curl -XGET localhost:9200/customers/_search?pretty -d
 {
     "query": {
         "match_phrase_prefix" : {
