@@ -88,3 +88,5 @@ GET /_search
     }
 }
 ```
+
+Source: https://www.elastic.co/guide/en/elasticsearch/reference/6.0/query-dsl-match-query.html#query-dsl-match-query-fuzziness
