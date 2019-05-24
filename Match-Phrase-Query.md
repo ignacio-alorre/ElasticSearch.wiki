@@ -1,6 +1,6 @@
 The ```match_phrase``` query analyzes the text and creates a ```phrase``` query out of the analyzed text. For example:
 
-```scala
+```python
 GET /_search
 {
     "query": {
@@ -15,7 +15,7 @@ A phrase query matches terms up to a configurable slop (which defaults to 0) in 
 
 The analyser can be set to control which analyzer will perform the analysis process on the text. It defaults to the field explicit mapping definition, or the default search analyser, for example:
 
-```json
+```python
 GET /_search
 {
     "query": {
