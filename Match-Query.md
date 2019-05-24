@@ -251,10 +251,107 @@ Result:
   }
 }
 ```
+Note: By default match keyword uses OR operator
 
+* **3- match with or operator and _source:false**
 
+Below query retrieves all document where name contains both "arnold"and "knowles". **_source: false** is added in request to shorten response, so it will just display ```doc``` with ```id```. This is useful when we interested just in the number of documents retrieved.
 
+Query:
 
+```scala
+Desktop curl -XGET 'localhost:9200/customers/_search?pretty' -d'{
+    "query": {
+        "match" : {
+              "name" : {
+                  "query" : "arnold knowles",
+                  "operator" : "and"
+               }
+        }
+    },"_source":false
+}
+```
+
+Response
+
+```scala
+-H Content-Type: application/json
+{
+  "took" : 3,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 5,
+    "successful" : 5,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : 1,
+    "max_score" : 9.902243,
+    "hits" : [
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "ln_g6mABB3_D7Pc85hRy",
+        "_score" : 9.902243
+      }
+    ]
+  }
+}
+```
+* **3- match_phrase**
+
+Retrieve all documents which matches a given phrase (whole text). Below query retrieves all documents where *south carolina* is found as whole. The response indicate total 17 matches, but only 1 is displayed due to the parameter **size: 1**:
+
+```scala
+Desktop curl -XGET 'localhost:9200/customers/_search?pretty' -d'
+{
+    "query": {
+        "match_phrase" : {
+            "state" : "south carolina"
+        }
+    },
+    "size":1
+}
+```
+
+Result
+
+```scala
+-H Content-Type: application/json
+{
+  "took" : 1,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 5,
+    "successful" : 5,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : 17,
+    "max_score" : 6.3648453,
+    "hits" : [
+      {
+        "_index" : "customers",
+        "_type" : "vendors",
+        "_id" : "F3_g6mABB3_D7Pc85hJw",
+        "_score" : 6.3648453,
+        "_source" : {
+          "name" : "Horton Mcclure",
+          "age" : 59,
+          "gender" : "male",
+          "email" : "hortonmcclure@comvex.com",
+          "phone" : "+1 (860) 507-2823",
+          "street" : "991 Oakland Place",
+          "city" : "Northchase",
+          "state" : "South Carolina, 8608"
+        }
+      }
+    ]
+  }
+}
+```
 
 
 Sources: 
