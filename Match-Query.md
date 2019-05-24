@@ -1,7 +1,7 @@
 
 match queries accept *text/numerics/dates**, analyses them, and constructs a query. For example:
 
-```json
+```scala
 GET /_search
 {
     "query": {
@@ -31,7 +31,7 @@ Fuzzy transpositions (```ab``` → ```ba```) are allowed by default but can be d
 
 Note that fuzzy matching is not applied to terms with synonyms, as under the hood these terms are expanded to a special synonym query that blends term frequencies, which does not support fuzzy expansion.
 
-```json
+```scala
 GET /_search
 {
     "query": {
@@ -49,7 +49,7 @@ GET /_search
 
 If the analyser used removes all tokens in a query like a ```stop``` filter does, the default behaviour is to match no documents at all. In order to change that the ```zero_terms_query``` option can be used, which accepts ```none``` (default) and ```all``` which corresponds to a ```match_all``` query.
 
-```json
+```scala
 GET /_search
 {
     "query": {
@@ -74,7 +74,7 @@ The ```cutoff_frequency``` can either be relative to the total number of documen
 
 Here is an example showing a query composed of stopwords exclusively:
 
-```json
+```scala
 GET /_search
 {
     "query": {
