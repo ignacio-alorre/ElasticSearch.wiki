@@ -2,7 +2,7 @@ The high-level full text queries are usually used for running full text queries 
 
 The queries in this group are:
 
-**match query**
+**match query**<br>
   The standard query for performing full text queries, including fuzzy matching and phrase or proximity queries.
 
 **match_phrase query**
