@@ -90,7 +90,7 @@ GET /_search
 
 Examples:
 
-**Query to display/retrieve all documents with ```name``` contains <X>. In this case <X> =  gibson** 
+** *1 Query to display/retrieve all documents with ```name``` contains <X>. In this case <X> =  gibson** 
 
 ```scala
 Desktop curl -XGET 'localhost:9200/customers/_search?pretty -d
@@ -142,7 +142,7 @@ Result:
         "_id" : "2X_g6mABB3_D7Pc85hNx",
         "_score" : 4.804021,
         "_source" : {
-          "name" : "'Gibson' Velasquez",
+          "name" : "Gibson Velasquez",
           "age" : 57,
           "gender" : "male",
           "email" : "gibsonvelasquez@comvex.com",
