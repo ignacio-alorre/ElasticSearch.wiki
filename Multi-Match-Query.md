@@ -87,7 +87,7 @@ Normally the ```best_fields``` type uses the score of the single best matching f
 Also, accepts ```analyser```, ```boost```, ```operator```, ```minimum_should_match```, ```fuzziness```, ```lenient```, ```prefix_length```, ```max_expansions```, ```rewrite```, ```zero_terms_query``` and ```cutoff_frequency```, as explained in match query.
 
 
-```most_fields```
+### most_fields
 
 The ```most_fields``` type is most useful when querying multiple fields that contain the same text analyzed in different ways. For instance, the main field may contain synonyms, stemming and terms without diacritics. A second field may contain the original terms, and a third field might contain shingles. By combining scores from all three fields we can match as many documents as possible with the main field, but use the second and third fields to push the most similar results to the top of the list.
 
@@ -110,7 +110,7 @@ The score from each match clause is added together, then divided by the number o
 
 Also, accepts analyzer, boost, operator, minimum_should_match, fuzziness, lenient, prefix_length, max_expansions, rewrite, zero_terms_query and cutoff_frequency, as explained in match query, but see operator and minimum_should_match.
 
-```phrase and phrase_prefix```
+### phrase and phrase_prefix
 
 The ```phrase``` and ```phrase_prefix``` types behave just like ```best_fields```, but they use a ```match_phrase``` or ```match_phrase_prefix``` query instead of a ```match``` query.
 
@@ -133,7 +133,7 @@ Also, accepts ```analyzer```, ```boost```, ```lenient```, ```slop``` and ```zero
 
 **Note:** The fuzziness parameter cannot be used with the ```phrase``` or ```phrase_prefix type```.
 
-```cross_fields```
+### cross_fields
 
 The ```cross_fields``` type is particularly useful with structured documents where multiple fields should match. For instance, when querying the ```first_name``` and ```last_name``` fields for “Will Smith”, the best match is likely to have “Will” in one field and “Smith” in the other.
 
