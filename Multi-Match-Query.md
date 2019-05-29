@@ -171,3 +171,118 @@ is executed as:
 +(first_name:will  last_name:will)
 +(first_name:smith last_name:smith)
 ```
+
+In other words, all terms must be present in at least one field for a document to match.
+
+That solves one of the two problems. The problem of differing term frequencies is solved by blending the term frequencies for all fields in order to even out the differences.
+
+In practice, first_name:smith will be treated as though it has the same frequencies as last_name:smith, plus one. This will make matches on first_name and last_name have comparable scores, with a tiny advantage for last_name since it is the most likely field that contains smith.
+
+Note that cross_fields is usually only useful on short string fields that all have a boost of 1. Otherwise boosts, term freqs and length normalization contribute to the score in such a way that the blending of term statistics is not meaningful anymore.
+
+If you run the above query through the Validate API, it returns this explanation:
+
+```scala
++blended("will",  fields: [first_name, last_name])
++blended("smith", fields: [first_name, last_name])
+```
+
+Also, accepts ```analyzer```, ```boost```, ```operator```, ```minimum_should_match```, ```lenient```, ```zero_terms_query``` and ```cutoff_frequency```, as explained in match query.
+
+###cross_field and analysis
+
+The ```cross_field``` type can only work in term-centric mode on fields that have the same analyzer. Fields with the same analyzer are grouped together as in the example above. If there are multiple groups, they are combined with a ```bool``` query.
+
+For instance, if we have a ```first``` and ```last``` field which have the same analyzer, plus a ```first.edge``` and ```last.edge``` which both use an ```edge_ngram``` analyzer, this query:
+
+```scala
+GET /_search
+{
+  "query": {
+    "multi_match" : {
+      "query":      "Jon",
+      "type":       "cross_fields",
+      "fields":     [
+        "first", "first.edge",
+        "last",  "last.edge"
+      ]
+    }
+  }
+}
+```
+would be executed as:
+
+```
+    blended("jon", fields: [first, last])
+| (
+    blended("j",   fields: [first.edge, last.edge])
+    blended("jo",  fields: [first.edge, last.edge])
+    blended("jon", fields: [first.edge, last.edge])
+)
+```
+
+In other words, ```first``` and ```last``` would be grouped together and treated as a single field, and ```first.edge``` and ```last.edge``` would be grouped together and treated as a single field.
+
+Having multiple groups is fine, but when combined with ```operator``` or ```minimum_should_match```, it can suffer from the same problem as ```most_fields``` or ```best_fields```.
+
+You can easily rewrite this query yourself as two separate cross_fields queries combined with a bool query, and apply the minimum_should_match parameter to just one of them:
+
+```scala
+GET /_search
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "multi_match" : {
+            "query":      "Will Smith",
+            "type":       "cross_fields",
+            "fields":     [ "first", "last" ],
+            "minimum_should_match": "50%" 
+          }
+        },
+        {
+          "multi_match" : {
+            "query":      "Will Smith",
+            "type":       "cross_fields",
+            "fields":     [ "*.edge" ]
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+Either will or smith must be present in either of the first or last fields
+
+You can force all fields into the same group by specifying the analyzer parameter in the query.
+
+GET /_search
+{
+  "query": {
+   "multi_match" : {
+      "query":      "Jon",
+      "type":       "cross_fields",
+      "analyzer":   "standard", 
+      "fields":     [ "first", "last", "*.edge" ]
+    }
+  }
+}
+
+Use the standard analyzer for all fields.
+
+which will be executed as:
+
+```
+blended("will",  fields: [first, first.edge, last.edge, last])
+blended("smith", fields: [first, first.edge, last.edge, last])
+```
+### tie_breaker
+By default, each per-term ```blended``` query will use the best score returned by any field in a group, then these scores are added together to give the final score. The ```tie_breaker``` parameter can change the default behaviour of the per-term ```blended``` queries. It accepts:
+
+* ```0.0```             Take the single best score out of (eg) first_name:will and last_name:will (default)
+
+* ```1.0```           Add together the scores for (eg) first_name:will and last_name:will
+
+* ```0.0 < n < 1.0```   Take the single best score plus tie_breaker multiplied by each of the scores from other matching fields.
