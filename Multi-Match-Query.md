@@ -189,7 +189,7 @@ If you run the above query through the Validate API, it returns this explanation
 
 Also, accepts ```analyzer```, ```boost```, ```operator```, ```minimum_should_match```, ```lenient```, ```zero_terms_query``` and ```cutoff_frequency```, as explained in match query.
 
-###cross_field and analysis
+### cross_field and analysis
 
 The ```cross_field``` type can only work in term-centric mode on fields that have the same analyzer. Fields with the same analyzer are grouped together as in the example above. If there are multiple groups, they are combined with a ```bool``` query.
 
