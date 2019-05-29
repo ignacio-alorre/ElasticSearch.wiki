@@ -286,3 +286,5 @@ By default, each per-term ```blended``` query will use the best score returned b
 * ```1.0```           Add together the scores for (eg) first_name:will and last_name:will
 
 * ```0.0 < n < 1.0```   Take the single best score plus tie_breaker multiplied by each of the scores from other matching fields.
+
+**Note:** The ```fuzziness``` parameter cannot be used with the ```cross_fields``` type
