@@ -144,3 +144,30 @@ The second problem is to do with relevance: the different term frequencies in th
 For instance, imagine we have two people: “Will Smith” and “Smith Jones”. “Smith” as a last name is very common (and so is of low importance) but “Smith” as a first name is very uncommon (and so is of great importance).
 
 If we do a search for “Will Smith”, the “Smith Jones” document will probably appear above the better matching “Will Smith” because the score of ```first_name```:smith has trumped the combined scores of ```first_name```:will plus ```last_name```:smith.
+
+One way of dealing with these types of queries is simply to index the ```first_name``` and ```last_name``` fields into a single ```full_name``` field. Of course, this can only be done at index time.
+
+The ```cross_field``` type tries to solve these problems at query time by taking a term-centric approach. It first analyzes the query string into individual terms, then looks for each term in any of the fields, as though they were one big field.
+
+A query like:
+
+```scala
+GET /_search
+{
+  "query": {
+    "multi_match" : {
+      "query":      "Will Smith",
+      "type":       "cross_fields",
+      "fields":     [ "first_name", "last_name" ],
+      "operator":   "and"
+    }
+  }
+}
+```
+
+is executed as:
+
+```scala
++(first_name:will  last_name:will)
++(first_name:smith last_name:smith)
+```
