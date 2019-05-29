@@ -137,10 +137,10 @@ Also, accepts ```analyzer```, ```boost```, ```lenient```, ```slop``` and ```zero
 
 The ```cross_fields``` type is particularly useful with structured documents where multiple fields should match. For instance, when querying the ```first_name``` and ```last_name``` fields for “Will Smith”, the best match is likely to have “Will” in one field and “Smith” in the other.
 
-**Note**: This sounds like a job for most_fields but there are two problems with that approach. The first problem is that operator and minimum_should_match are applied per-field, instead of per-term (see explanation above).
+**Note**: This sounds like a job for ```most_fields``` but there are two problems with that approach. The first problem is that operator and ```minimum_should_match``` are applied per-field, instead of per-term (see explanation above).
 
-The second problem is to do with relevance: the different term frequencies in the first_name and last_name fields can produce unexpected results.
+The second problem is to do with relevance: the different term frequencies in the ```first_name``` and last_name fields can produce unexpected results.
 
 For instance, imagine we have two people: “Will Smith” and “Smith Jones”. “Smith” as a last name is very common (and so is of low importance) but “Smith” as a first name is very uncommon (and so is of great importance).
 
-If we do a search for “Will Smith”, the “Smith Jones” document will probably appear above the better matching “Will Smith” because the score of first_name:smith has trumped the combined scores of first_name:will plus last_name:smith.
+If we do a search for “Will Smith”, the “Smith Jones” document will probably appear above the better matching “Will Smith” because the score of ```first_name```:smith has trumped the combined scores of ```first_name```:will plus ```last_name```:smith.
