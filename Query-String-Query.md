@@ -79,3 +79,96 @@ When a multi term query is being generated, one can control how it gets rewritte
 ### Default Field
 
 When not explicitly specifying the field to search on in the query string syntax, the ```index.query.default_field``` will be used to derive which field to search on. If the ```index.query.default_field``` is not specified, the ```query_string``` will automatically attempt to determine the existing fields in the index’s mapping that are queryable, and perform the search on those fields. Note that this will not include nested documents, use a nested query to search those documents.
+
+### Multi Field
+
+The ```query_string``` query can also run against multiple fields. Fields can be provided via the ```"fields"``` parameter (example below).
+
+The idea of running the ```query_string``` query against multiple fields is to expand each query term to an OR clause like this:
+
+```scala
+field1:query_term OR field2:query_term | ...
+```
+
+For example, the following query:
+
+```scala
+GET /_search
+{
+    "query": {
+        "query_string" : {
+            "fields" : ["content", "name"],
+            "query" : "this AND that"
+        }
+    }
+}
+```
+
+matches the same words as
+
+```scala
+GET /_search
+{
+    "query": {
+        "query_string": {
+            "query": "(content:this OR name:this) AND (content:that OR name:that)"
+        }
+    }
+}
+```
+
+Since several queries are generated from the individual search terms, combining them is automatically done using a ```dis_max``` query with a tie_breaker. For example (the ```name``` is boosted by 5 using ```^5``` notation):
+
+```scala
+GET /_search
+{
+    "query": {
+        "query_string" : {
+            "fields" : ["content", "name^5"],
+            "query" : "this AND that OR thus",
+            "tie_breaker" : 0
+        }
+    }
+}
+```
+
+Simple wildcard can also be used to search "within" specific inner elements of the document. For example, if we have a ```city``` object with several fields (or inner object with fields) in it, we can automatically search on all "city" fields:
+
+```scala
+GET /_search
+{
+    "query": {
+        "query_string" : {
+            "fields" : ["city.*"],
+            "query" : "this AND that OR thus"
+        }
+    }
+}
+```
+Another option is to provide the wildcard fields search in the query string itself (properly escaping the ```*``` sign), for example: ```city.\*:something```:
+
+```scala
+GET /_search
+{
+    "query": {
+        "query_string" : {
+            "query" : "city.\\*:(this AND that OR thus)"
+        }
+    }
+}
+```
+
+**Note:** Since \ (backslash) is a special character in json strings, it needs to be escaped, hence the two backslashes in the above query_string.
+
+When running the ```query_string``` query against multiple fields, the following additional parameters are allowed:
+
+**Parameter	Description**
+```type```            How the fields should be combined to build the text query. See types for a complete example. 
+                      Defaults to best_fields
+
+Parameter	Description
+tie_breaker
+
+The disjunction max tie breaker for multi fields. Defaults to 0
+
+The fields parameter can also include pattern based field names, allowing to automatically expand to the relevant fields (dynamically introduced fields included). For example:
