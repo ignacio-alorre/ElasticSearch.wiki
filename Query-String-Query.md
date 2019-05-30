@@ -36,4 +36,8 @@ The ```query_string``` top level parameters include:
 
 * ```query```: The actual query to be parsed. See Query string syntax.
 
-* ```default_field```: The default field for query terms if no prefix field is specified. Defaults to the index.query.default_field index settings, which in turn defaults to *. * extracts all fields in the mapping that are eligible to term queries and filters the metadata fields. All extracted fields are then combined to build a query when no prefix field is provided.
+* ```default_field```: The default field for query terms if no prefix field is specified. Defaults to the ```index.query.default_field``` index settings, which in turn defaults to ```*. *``` extracts all fields in the mapping that are eligible to term queries and filters the metadata fields. All extracted fields are then combined to build a query when no prefix field is provided.
+
+* ```default_operator```: The default operator used if no explicit operator is specified. For example, with a default operator of ```OR```, the query ```capital of Hungary``` is translated to ```capital OR of OR Hungary```, and with default operator of ```AND```, the same query is translated to ```capital AND of AND Hungary```. The default value is OR.
+
+* ```analyzer```: The analyzer name used to analyze the query string.
