@@ -162,13 +162,187 @@ GET /_search
 
 When running the ```query_string``` query against multiple fields, the following additional parameters are allowed:
 
-**Parameter	Description**
-```type```            How the fields should be combined to build the text query. See types for a complete example. 
-                      Defaults to best_fields
+* ```type```: How the fields should be combined to build the text query. See types for a complete example. Defaults to ```best_fields```
 
-Parameter	Description
-tie_breaker
-
-The disjunction max tie breaker for multi fields. Defaults to 0
+* ```tie_breaker```: The disjunction max tie breaker for multi fields. Defaults to 0
 
 The fields parameter can also include pattern based field names, allowing to automatically expand to the relevant fields (dynamically introduced fields included). For example:
+
+```scala
+GET /_search
+{
+    "query": {
+        "query_string" : {
+            "fields" : ["content", "name.*^5"],
+            "query" : "this AND that OR thus"
+        }
+    }
+}
+```
+
+### Query string syntax
+
+The query string “mini-language” is used by the Query String Query and by the q query string parameter in the search API.
+
+The query string is parsed into a series of terms and operators. A term can be a single word — ```quick``` or ```brown``` — or a phrase, surrounded by double quotes — ```"quick brown"``` — which searches for all the words in the phrase, in the same order.
+
+Operators allow you to customize the search — the available options are explained below.
+
+**Field names**
+
+As mentioned in Query String Query, the ```default_field``` is searched for the search terms, but it is possible to specify other fields in the query syntax:
+
+* where the ```status``` field contains ```active```
+
+```scala
+status:active
+```
+
+* where the ```title``` field contains ```quick``` or ```brown```. If you omit the OR operator the default operator will be used
+
+```scala
+title:(quick OR brown)
+title:(quick brown)
+```
+
+* where the ```author``` field contains the exact phrase ```"john smith"```
+
+```scala
+author:"John Smith"
+```
+
+* where any of the fields ```book.title```, ```book.content``` or ```book.date``` contains ```quick``` or ```brown``` (note how we need to escape the ```*``` with a backslash):
+
+```scala
+book.\*:(quick brown)
+```
+
+* where the field ```title``` has any non-null value:
+
+```scala
+_exists_:title
+```
+
+**Wildcards**
+
+Wildcard searches can be run on individual terms, using ```?``` to replace a single character, and ```*``` to replace zero or more characters:
+
+```scala
+qu?ck bro*
+```
+
+Be aware that wildcard queries can use an enormous amount of memory and perform very badly — just think how many terms need to be queried to match the query string ```"a* b* c*"```.
+
+
+**Note:** Pure wildcards \* are rewritten to exists queries for efficiency. As a consequence, the wildcard "field:*" would match documents with an empty value like the following: ``` { "field": "" } ``` ... and would not match if the field is missing or set with an explicit null value like the following: ``` { "field": null } ```
+
+**Note:** Allowing a wildcard at the beginning of a word (eg "*ing") is particularly heavy, because all terms in the index need to be examined, just in case they match. Leading wildcards can be disabled by setting allow_leading_wildcard to false.
+
+Only parts of the analysis chain that operate at the character level are applied. So for instance, if the analyzer performs both lowercasing and stemming, only the lowercasing will be applied: it would be wrong to perform stemming on a word that is missing some of its letters.
+
+By setting ```analyze_wildcard``` to true, queries that end with a ```*``` will be analyzed and a boolean query will be built out of the different tokens, by ensuring exact matches on the first N-1 tokens, and prefix match on the last token.
+
+**Regular Expressions**
+
+Regular expression patterns can be embedded in the query string by wrapping them in forward-slashes (```"/"```):
+
+```scala
+name:/joh?n(ath[oa]n)/
+```
+
+**Fuzziness**
+
+We can search for terms that are similar to, but not exactly like our search terms, using the “fuzzy” operator:
+
+```scala
+quikc~ brwn~ foks~
+```
+
+This uses the Damerau-Levenshtein distance to find all terms with a maximum of two changes, where a change is the insertion, deletion or substitution of a single character, or transposition of two adjacent characters.
+
+The default edit distance is ```2```, but an edit distance of ```1``` should be sufficient to catch 80% of all human misspellings. It can be specified as:
+
+```scala
+quikc~1
+```
+
+**Proximity Searches**
+
+While a phrase query (eg ```"john smith"```) expects all of the terms in exactly the same order, a proximity query allows the specified words to be further apart or in a different order. In the same way that fuzzy queries can specify a maximum edit distance for characters in a word, a proximity search allows us to specify a maximum edit distance of words in a phrase:
+
+```scala
+"fox quick"~5
+```
+
+The closer the text in a field is to the original order specified in the query string, the more relevant that document is considered to be. When compared to the above example query, the phrase ```"quick fox"``` would be considered more relevant than ```"quick brown fox"```.
+
+**Ranges**
+
+Ranges can be specified for date, numeric or string fields. Inclusive ranges are specified with square brackets [```min TO max```] and exclusive ranges with curly brackets ```{min TO max}```.
+
+* All days in 2012:
+
+```scala
+date:[2012-01-01 TO 2012-12-31]
+```
+
+* Numbers 1..5
+
+```scala
+count:[1 TO 5]
+```
+
+* Tags between alpha and omega, excluding alpha and omega:
+
+```
+tag:{alpha TO omega}
+```
+
+* Numbers from 10 upwards
+
+```
+count:[10 TO *]
+```
+
+* Dates before 2012
+
+```
+date:{* TO 2012-01-01}
+```
+
+Curly and square brackets can be combined:
+
+* Numbers from 1 up to but not including 5
+
+```
+count:[1 TO 5}
+```
+
+Ranges with one side unbounded can use the following syntax:
+
+```scala
+age:>10
+age:>=10
+age:<10
+age:<=10
+```
+
+To combine an upper and lower bound with the simplified syntax, you would need to join two clauses with an AND operator:
+
+```scala
+age:(>=10 AND <20)
+age:(+>=10 +<20)
+```
+
+The parsing of ranges in query strings can be complex and error prone. It is much more reliable to use an explicit range query.
+
+**Boosting**
+
+Use the boost operator ```^``` to make one term more relevant than another. For instance, if we want to find all documents about foxes, but we are especially interested in quick foxes:
+
+quick^2 fox
+The default boost value is 1, but can be any positive floating point number. Boosts between 0 and 1 reduce relevance.
+
+Boosts can also be applied to phrases or to groups:
+
+"john smith"^2   (foo bar)^4
