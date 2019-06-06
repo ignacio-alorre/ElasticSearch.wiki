@@ -67,3 +67,31 @@ The above example produces the following terms:
 
 The ```standar``` analyzer consist of:
 
+**Tokenizer**
+* Standard Tokenizer
+
+**Token Filters**
+* Standard Token Filter
+* Lower Case Token Filter
+* Stop Token Filter
+
+If you need to customize the standard analyzer beyond the configuration parameters then you need to recreate it as a ```custom``` analyzer and modify it, usually by adding token filters. This would recreate the built-in ```standard``` analyzer and you can use it as a starting point:
+
+```scala
+PUT /standard_example
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "rebuilt_standard": {
+          "tokenizer": "standard",
+          "filter": [
+            "standard",
+            "lowercase"       
+          ]
+        }
+      }
+    }
+  }
+}
+```
