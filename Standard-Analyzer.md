@@ -65,7 +65,7 @@ The above example produces the following terms:
 
 ### Definition
 
-The ```standar``` analyzer consist of:
+The ```standard``` analyzer consist of:
 
 [**Tokenizer**](https://www.elastic.co/guide/en/elasticsearch/reference/6.4/analysis-tokenizers.html)
 * Standard Tokenizer
