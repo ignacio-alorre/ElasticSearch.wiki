@@ -67,10 +67,10 @@ The above example produces the following terms:
 
 The ```standar``` analyzer consist of:
 
-**Tokenizer**
+[**Tokenizer**](https://www.elastic.co/guide/en/elasticsearch/reference/6.4/analysis-tokenizers.html)
 * Standard Tokenizer
 
-**Token Filters**
+[**Token Filters**](https://www.elastic.co/guide/en/elasticsearch/reference/6.4/analysis-tokenfilters.html)
 * Standard Token Filter
 * Lower Case Token Filter
 * Stop Token Filter
