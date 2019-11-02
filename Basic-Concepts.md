@@ -1,6 +1,6 @@
 It is accessible from ```RESTful``` web service interface and uses schema less ```JSON``` (JavaScript Object Notation) documents to store data.
 
-##**Key Concepts**
+## **Key Concepts**
 
 The key concepts of Elasticsearch are as follows:
 
@@ -22,7 +22,7 @@ Indexes are **horizontally subdivided into shards**. This means each **shard con
 <u>**Replicas**</u>
 Elasticsearch allows a user to create replicas of their indexes and shards. Replication not only helps in increasing the availability of data in case of failure, but also improves the performance of searching by carrying out a parallel search operation in these replicas.
 
-###**Advantages**
+### **Advantages**
 
 * Elasticsearch is developed on Java, which makes it compatible on almost every platform.
 * Elasticsearch is real time, in other words after one second the added document is searchable in this engine
@@ -36,7 +36,7 @@ Disadvantages
 * Elasticsearch does not have multi-language support in terms of handling request and response data (only possible in JSON) unlike in Apache Solr, where it is possible in CSV, XML and JSON formats.
 * Occasionally, Elasticsearch has a problem of Split brain situations.
 
-##**Comparison between Elasticsearch and RDBMS**
+## **Comparison between Elasticsearch and RDBMS**
 
 The following table gives a direct comparison between these terms−
 
