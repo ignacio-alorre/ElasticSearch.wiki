@@ -37,7 +37,7 @@ PUT twitter
 
 Populating the index with one **user** and one **tweet**
 
-```javascript
+```js
 PUT twitter/user/kimchy
 {
   "name": "Shay Banon",
@@ -57,7 +57,7 @@ PUT twitter/tweet/1
 
 You can achieve the same thing by adding a custom **type** field as follows:
 
-```javascript
+```js
 PUT twitter
 {
   "mappings": {
@@ -76,7 +76,7 @@ PUT twitter
 ```
 Now we would populate the index like this:
 
-```javascript
+```js
 PUT twitter/_doc/user-kimchy
 {
   "type": "user", 
@@ -96,7 +96,7 @@ PUT twitter/_doc/tweet-1
 
 To retrieve all tweets of a user named *kimchy* we would need a query like:
 
-```javascript
+```js
 GET twitter/_search
 {
   "query": {
