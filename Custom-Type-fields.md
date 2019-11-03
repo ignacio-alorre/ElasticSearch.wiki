@@ -13,7 +13,7 @@ Scenario with the old approach where one index may have several different ```map
 
 Where **user_name** will relate **users** and **tweets**
 
-```json
+```javascript
 PUT twitter
 {
   "mappings": {
@@ -37,7 +37,7 @@ PUT twitter
 
 Populating the index with one **user** and one **tweet**
 
-```json
+```javascript
 PUT twitter/user/kimchy
 {
   "name": "Shay Banon",
@@ -57,7 +57,7 @@ PUT twitter/tweet/1
 
 You can achieve the same thing by adding a custom **type** field as follows:
 
-```json
+```javascript
 PUT twitter
 {
   "mappings": {
@@ -76,7 +76,7 @@ PUT twitter
 ```
 Now we would populate the index like this:
 
-```json
+```javascript
 PUT twitter/_doc/user-kimchy
 {
   "type": "user", 
@@ -96,7 +96,7 @@ PUT twitter/_doc/tweet-1
 
 To retrieve all tweets of a user named *kimchy* we would need a query like:
 
-```json
+```javascript
 GET twitter/_search
 {
   "query": {
