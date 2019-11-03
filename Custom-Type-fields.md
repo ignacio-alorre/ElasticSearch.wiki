@@ -63,7 +63,7 @@ PUT twitter
   "mappings": {
     "_doc": {
       "properties": {
-        "type": { "type": "keyword" },   **New field**
+        "type": { "type": "keyword" },   **New_field**
         "name": { "type": "text" },
         "user_name": { "type": "keyword" },
         "email": { "type": "keyword" },
