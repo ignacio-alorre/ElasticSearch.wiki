@@ -13,7 +13,7 @@ Scenario with the old approach where one index may have several different ```map
 
 Where **user_name** will relate **users** and **tweets**
 
-```javascript
+```elixir
 PUT twitter
 {
   "mappings": {
