@@ -38,7 +38,7 @@ GET /_search?q=tag:wow
 ### Request Body Search
 
 ```json
-GET /twitter/tweet/_search
+POST /twitter/tweet/_search
 {
     "query" : {
         "term" : { "user" : "kimchy" }
