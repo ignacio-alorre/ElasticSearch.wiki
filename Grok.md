@@ -64,7 +64,7 @@ the output would be:
 
 Then the filter needs to be added into Logstash
 
-```json
+```python
 input {
   file {
    path => "/home/student/03-grok-examples/sample.log"
