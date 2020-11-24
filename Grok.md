@@ -1,3 +1,71 @@
+Grok filter is a parser for unstructured data
+
+Grok uses regular expressions behind the scenes.
+
+A lot of common expressions are already predefined, in Logstash's Grok filter, and we can use their pattern names instead of writing those complicated strings of characters ourselves. For example:
+
+**Value**<br>
+```
+jhondoe@email.com
+```
+
+**Regex Pattern**<br>
+```
+^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,3})$
+```
+
+**Predefined Grok Pattern**<br>
+```
+%{EMAILADDRESS:client_email}
+```
+
+This Grok pattern will look for all email addresses and identify each as ```client_email```
+
+We can debug the behaviour Grok filter in this [link](http://grokdebug.herokuapp.com/)
+
+For example, for an input 
+```
+jhondoe@email.com DEBUG A simple log
+```
+
+with a filter
+
+```
+%{NGUSER} %{LOGLEVEL:logLevel} %{GREEDYDATA:logMessage}
+```
+
+the output would be:
+
+```
+{
+  "NGUSER": [
+    [
+      "jhondoe@email.com"
+    ]
+  ],
+  "NGUSERNAME": [
+    [
+      "jhondoe@email.com"
+    ]
+  ],
+  "logLevel": [
+    [
+      "DEBUG"
+    ]
+  ],
+  "logMessage": [
+    [
+      "A simple log"
+    ]
+  ]
+}
+```
+
+**Source**
+* https://coralogix.com/log-analytics-blog/logstash-grok-tutorial-with-examples/
+
+######################
+
 It is a filter for parsing unstructured data into structured data
 
 It uses regular expressions to match patterns in the input
