@@ -36,7 +36,7 @@ with a filter
 
 the output would be:
 
-```scala
+```json-color
 {
   "email": [
     [
