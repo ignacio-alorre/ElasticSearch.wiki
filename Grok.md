@@ -31,14 +31,14 @@ jhondoe@email.com DEBUG A simple log
 with a filter
 
 ```
-%{NGUSER} %{LOGLEVEL:logLevel} %{GREEDYDATA:logMessage}
+%{NGUSER:email} %{LOGLEVEL:logLevel} %{GREEDYDATA:logMessage}
 ```
 
 the output would be:
 
 ```
 {
-  "NGUSER": [
+  "email": [
     [
       "jhondoe@email.com"
     ]
